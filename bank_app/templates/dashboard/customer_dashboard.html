@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Mon Tableau de Bord{% endblock %}
+
+{% block content %}
+<style>
+    /* Reduced color scheme for customer dashboard */
+    .welcome-card {
+        background: linear-gradient(135deg, #4a6fa5, #34517b) !important;
+    }
+    .stat-value {
+        color: #4a6fa5;
+    }
+    .btn-primary, .btn-success, .btn-info {
+        background: #4a6fa5;
+        border-color: #4a6fa5;
+    }
+    .btn-success {
+        background: #4a6fa5;
+        border-color: #4a6fa5;
+    }
+    .btn-info {
+        background: #4a6fa5;
+        border-color: #4a6fa5;
+    }
+    .btn-primary:hover, .btn-success:hover, .btn-info:hover {
+        background: #34517b;
+        border-color: #34517b;
+    }
+</style>
+
+<div class="row">
+    <!-- Welcome Card -->
+    <div class="col-md-12">
+        <div class="card welcome-card text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3>Bienvenue, {{ customer.user.get_full_name }}!</h3>
+                        <p class="mb-0">ID Client: {{ customer.customer_id }}</p>
+                    </div>
+                    <i class="fas fa-user-circle fa-4x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Accounts Summary -->
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Solde Total</h6>
+                <h2 class="stat-value">{{ total_balance|floatformat:2 }} CFA</h2>
+                <p class="text-muted">Sur {{ accounts.count }} compte(s)</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Nombre de Comptes</h6>
+                <h2 class="stat-value">{{ accounts.count }}</h2>
+                <a href="{% url 'customer_dashboard' %}" class="btn btn-sm btn-outline-primary mt-2">Voir les comptes</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Prêts Actifs</h6>
+                <h2 class="stat-value">0</h2>
+                <a href="{% url 'customer_loans' %}" class="btn btn-sm btn-outline-primary mt-2">Voir les prêts</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Accounts List -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-wallet me-2"></i>Mes Comptes</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Numéro de Compte</th>
+                                <th>Type</th>
+                                <th>Solde</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for account in accounts %}
+                            <tr>
+                                <td>
+                                    <strong>{{ account.account_number }}</strong>
+                                </td>
+                                <td>{{ account.get_account_type_display }}</td>
+                                <td class="fw-bold">{{ account.balance|floatformat:2 }} CFA</td>
+                                <td>
+                                    <span class="badge" style="background: #4a6fa5;">
+                                        {{ account.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{% url 'account_detail' account.account_number %}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{% url 'account_statement' account.account_number %}" class="btn btn-sm btn-secondary">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    Vous n'avez pas encore de compte.
+                                    <a href="{% url 'account_create' %}">Créer un compte</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'customer_transfer' %}" class="btn btn-primary">
+                        <i class="fas fa-exchange-alt me-2"></i>Virement
+                    </a>
+                    <a href="{% url 'customer_loan_request' %}" class="btn btn-success">
+                        <i class="fas fa-file-signature me-2"></i>Demander un Prêt
+                    </a>
+                    <a href="{% url 'customer_loans' %}" class="btn btn-info">
+                        <i class="fas fa-file-contract me-2"></i>Mes Prêts
+                    </a>
+                    <a href="{% url 'notification_list' %}" class="btn btn-secondary">
+                        <i class="fas fa-bell me-2"></i>Notifications
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Transactions -->
+        <div class="card mt-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Dernières Transactions</h5>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for transaction in recent_transactions %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block">{{ transaction.get_transaction_type_display }}</small>
+                                <small>{{ transaction.account.account_number }}</small>
+                            </div>
+                            <span class="stat-value">
+                                {% if transaction.transaction_type == 'deposit' %}+{% else %}-{% endif %}{{ transaction.amount|floatformat:2 }} CFA
+                            </span>
+                        </div>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-center text-muted">Aucune transaction</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

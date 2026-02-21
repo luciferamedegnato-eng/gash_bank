@@ -1,0 +1,6 @@
+customer_id,email,first_name,last_name,account_number,account_type,balance,status,currency,opened_at
+CUST202602038621,testuser1770118256@example.com,Test,User,2026020358413,0.0,savings,active,EUR,2026-02-03T11:30:57.358878+00:00
+CUST202602035572,kezoush28@gmail.com,lucifer,AMAH,2026020368464,0.0,savings,active,EUR,2026-02-03T11:32:13.535415+00:00
+CUST202602035998,junioramedegnato28@gmail.com,lucifer,AMAH,2026020353058,955000.0,business,active,EUR,2026-02-03T10:49:59.017303+00:00
+CUST202602036453,luciferamedegnato@gmail.com,Alexandre,AMEDEGNATO,2026020331290,0.0,savings,active,EUR,2026-02-03T10:59:08.824266+00:00
+CUST202602036453,luciferamedegnato@gmail.com,Alexandre,AMEDEGNATO,2026020399261,120000.0,checking,active,frc,2026-02-03T10:25:52.106035+00:00

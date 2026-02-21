@@ -1,0 +1,55 @@
+/* Gash Bank — Visual Dashboard Styles */
+:root{
+  --bg-1: #060611; /* deep outer */
+  --bg-2: linear-gradient(180deg,#060711 0%, #071129 70%);
+  --card: rgba(8,14,30,0.9);
+  --muted: #9aaecf;
+  --accent: #0ea5ff; /* premium cyan-blue */
+  --accent-2: #1e3a8a; /* deep royal blue */
+  --ok: #34d399;
+  --todo: #f59e0b;
+  --radius:14px;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+.container{max-width:1100px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.header h1{font-size:20px;margin:0;color:#e6f0ff}
+.header .meta{font-size:13px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 12px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--accent)}
+ul{padding-left:18px;margin:8px 0}
+li{margin:8px 0;color:#cfe7ff}
+.tag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:13px}
+.ok{background:rgba(52,211,153,0.08);color:var(--ok);font-weight:700}
+.todo{background:rgba(245,158,11,0.06);color:var(--todo);font-weight:700}
+.meta{font-size:13px;color:var(--muted)}
+.commands{background:rgba(255,255,255,0.02);border-radius:8px;padding:12px;color:#cfe7ff;overflow:auto}
+.commands code{display:block;color:var(--accent);background:transparent;padding:6px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:#021028;text-decoration:none;font-weight:700}
+.btn.small{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.small{font-size:13px}
+.footer{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+body{margin:0;padding:36px;background:var(--bg-1);background-image:var(--bg-2);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#e6f0ff;font-size:15px;line-height:1.5}
+.container{max-width:1100px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.header h1{font-size:20px;margin:0;color:#0b1220}
+.header .meta{font-size:13px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 10px 30px rgba(11,26,50,0.06);border:1px solid rgba(15,23,42,0.03)}
+.card h2{margin:0 0 10px;font-size:16px;color:#071333}
+ul{padding-left:18px;margin:8px 0}
+li{margin:8px 0}
+.tag{display:inline-block;padding:4px 8px;border-radius:999px;font-size:13px}
+.ok{background:rgba(16,185,129,0.12);color:var(--ok);font-weight:600}
+.todo{background:rgba(217,119,6,0.08);color:var(--todo);font-weight:600}
+.meta{font-size:13px;color:var(--muted)}
+.commands{background:#0b122030;border-radius:8px;padding:12px;color:#071333;overflow:auto}
+.commands code{display:block;color:#062bff;background:transparent;padding:6px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.small{font-size:13px}
+.footer{margin-top:18px;font-size:13px;color:#94a3b8;text-align:center}
+@media (max-width:520px){body{padding:18px}.header{flex-direction:column;align-items:flex-start;gap:8px}}

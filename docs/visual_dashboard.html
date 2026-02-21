@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gash Bank — Visual Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Gash Bank — Visual Dashboard</h1>
+      <div class="meta">Résumé rapide du dépôt et statut actuel</div>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <h2>Phase 7: Testing & Documentation</h2>
+        <ul>
+          <li><span class="tag todo">À faire</span> 7.1 Test all CRUD operations</li>
+          <li><span class="tag todo">À faire</span> 7.2 Test authentication flows</li>
+          <li><span class="tag todo">À faire</span> 7.3 Test transactions (deposit, withdrawal, transfer)</li>
+          <li><span class="tag todo">À faire</span> 7.4 Test PDF generation</li>
+          <li><span class="tag todo">À faire</span> 7.5 Create README.md</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Phase 8: Final Setup</h2>
+        <ul>
+          <li><span class="tag ok">OK</span> 8.1 Install dependencies</li>
+          <li><span class="tag ok">OK</span> 8.2 Run all migrations</li>
+          <li><span class="tag todo">À faire</span> 8.3 Create superuser</li>
+          <li><span class="tag todo">À faire</span> 8.4 Test local execution</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Derniers résultats</h2>
+      <p class="meta">Tests Django exécutés récemment</p>
+      <ul>
+        <li>Tests exécutés: <strong>0</strong></li>
+        <li>Statut: <strong class="ok">OK</strong> (aucun test trouvé)</li>
+      </ul>
+      <p class="meta">Commandes utiles</p>
+      <div class="commands">
+        <code>python3 manage.py test --verbosity=2</code>
+        <code>python3 manage.py createsuperuser</code>
+        <code>python3 manage.py runserver</code>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="#">Ouvrir local</a>
+        <a class="btn small" href="#">Documentation</a>
+      </div>
+    </div>
+
+    <div class="footer">Fichier généré automatiquement — mettez à jour TODO_SETUP.md pour refléter l'avancement.</div>
+  </div>
+</body>
+</html>

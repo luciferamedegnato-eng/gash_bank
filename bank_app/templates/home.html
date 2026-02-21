@@ -1,0 +1,802 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="GASH BANK - Votre Banque de Confiance au Cameroun">
+    <title>GASH BANK - Votre Banque de Confiance</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #C9A227;
+            --gold-dark: #9A7B1A;
+            --cream: #FDF8F0;
+            --charcoal: #1C1C1C;
+            --slate: #4A4A4A;
+            --warm-gray: #E8E4DE;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--charcoal);
+            background: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* Header - Warm and welcoming */
+        header {
+            background: white;
+            border-bottom: 1px solid var(--warm-gray);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Logo - Custom SVG Style */
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 15px rgba(201, 162, 39, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0%, 100% { transform: translateX(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            letter-spacing: 1px;
+        }
+        
+        .logo-text span {
+            color: var(--gold);
+        }
+        
+        /* Navigation */
+        .nav-link {
+            color: var(--slate) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1.2rem !important;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 60%;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold-dark) !important;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(165deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 100px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A227' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero h1 .highlight {
+            color: var(--gold);
+            position: relative;
+        }
+        
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 520px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+        
+        /* Buttons - Warm feel */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border: none;
+            color: white;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(201, 162, 39, 0.3);
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.4);
+            color: white;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, #7a6015 100%);
+        }
+        
+        .btn-outline-light-custom {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 28px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn-outline-light-custom:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            color: white;
+        }
+        
+        /* Trust badges */
+        .trust-badges {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-top: 2.5rem;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .trust-item i {
+            color: var(--gold);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            padding: 60px 0;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: var(--slate);
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: var(--cream);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            color: var(--slate);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .section-header .accent-line {
+            width: 50px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto 0;
+        }
+        
+        /* Feature Cards */
+        .feature-card {
+            background: white;
+            border: 1px solid var(--warm-gray);
+            border-radius: 12px;
+            padding: 35px 30px;
+            height: 100%;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.1), rgba(201, 162, 39, 0.05));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+        
+        .feature-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        /* Testimonial */
+        .testimonial-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 50px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .testimonial-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .testimonial-quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-role {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .cta-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--gold-dark);
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            color: var(--gold-dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: #121212;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 70px 0 30px;
+        }
+        
+        footer h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            transition: all 0.3s;
+        }
+        
+        footer a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+            padding-top: 25px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero {
+                padding: 60px 0 80px;
+            }
+            
+            .trust-badges {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{% url 'home' %}" class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <span class="logo-text">GASH<span>BANK</span></span>
+                </a>
+                
+                <nav class="d-none d-md-flex gap-2">
+                    <a href="#features" class="nav-link">Services</a>
+                    <a href="#about" class="nav-link">À propos</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+                
+                <div class="d-flex gap-3">
+                    <a href="{% url 'login' %}" class="btn btn-outline-dark" style="border-radius: 6px; font-weight: 500;">
+                        Connexion
+                    </a>
+                    <a href="{% url 'register' %}" class="btn btn-gold">
+                        Ouvrir un compte
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <h1>Votre Banque, <br><span class="highlight">Votre Partenaire</span></h1>
+                    <p>
+                        Depuis notre création, nous accompagnons les particuliers et les entreprises 
+                        camerounais dans la réalisation de leurs projets. Une approche personnalisée, 
+                        des conseils avisés et un service de qualité à votre écoute.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{% url 'register' %}" class="btn-gold">
+                            <i class="fas fa-user-plus"></i>
+                            Ouvrir un compte
+                        </a>
+                        <a href="#about" class="btn-outline-light-custom">
+                            En savoir plus
+                        </a>
+                    </div>
+                    
+                    <div class="trust-badges">
+                        <div class="trust-item">
+                            <i class="fas fa-award"></i>
+                            <span>Plus de 10 ans d'expérience</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-users"></i>
+                            <span>+50 000 clients</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-star"></i>
+                            <span>Note 4.8/5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-5 d-none d-lg-block text-end">
+                    <div style="position: relative;">
+                        <div style="width: 300px; height: 300px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; opacity: 0.15;">
+                            <i class="fas fa-university" style="font-size: 8rem; color: white;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Années d'existence</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">50K</div>
+                        <div class="stat-label">Clients satisfaits</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Professionnels</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support disponible</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos Services Bancaires</h2>
+                <p>Des solutions complètes adaptées à vos besoins</p>
+                <div class="accent-line"></div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3>Comptes Bancaires</h3>
+                        <p>Compte courant, compte épargne ou compte professionnel. Nous avons la solution adaptée à votre situation et vos objectifs.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Prêts et Crédits</h3>
+                        <p>Prêt personnel, crédit immobilier ou financement professionnel. Des taux compétitifs avec une réponse en 48h.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Banque en Ligne</h3>
+                        <p>Gérez vos comptes 24h/24 depuis votre smartphone ou ordinateur. Simple, rapide et entièrement sécurisé.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Virements</h3>
+                        <p>Transférez de l'argent instantanément au Cameroun et à l'international. Des frais transparents et avantageux.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h3>Épargne</h3>
+                        <p>Plan d'épargne avec des taux avantageux. Faites fructifier votre argent en toute sécurité.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Support Client</h3>
+                        <p>Une équipe dédiée à votre écoute par téléphone, email ou en agence. Nous répondons sous 24h.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section id="about" class="testimonial-section">
+        <div class="container">
+            <div class="testimonial-card">
+                <p class="testimonial-quote">
+                    Ce que j'apprécie chez GASH BANK, c'est la qualité de l'accompagnement. 
+                    On ne se sent pas comme un simple numéro. Les conseillers prennent vraiment 
+                    le temps de comprendre vos besoins et de vous proposer les meilleures solutions.
+                </p>
+                <div class="testimonial-author">Marie T.</div>
+                <div class="testimonial-role">Cliente depuis 2018</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 cta-content">
+                    <h2>Prêt à nous rejoindre ?</h2>
+                    <p>Ouvrez votre compte en quelques minutes et bénéficier de tous nos services</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'register' %}" class="btn-white">
+                        <i class="fas fa-arrow-right"></i>
+                        Créer mon compte
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="logo-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="logo-text" style="color: white;">GASH<span>BANK</span></span>
+                    </div>
+                    <p style="font-size: 0.95rem; line-height: 1.8;">
+                        Votre partenaire bancaire de confiance au Cameroun. 
+                        Nous accompagnons les particuliers et les entreprises depuis plus de 10 ans.
+                    </p>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h5>Navigation</h5>
+                    <a href="#">Accueil</a>
+                    <a href="#services">Services</a>
+                    <a href="#about">À propos</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4">
+                    <h5>Contact</h5>
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;">
+                        <i class="fas fa-map-marker-alt me-2" style="color: var(--gold);"></i>
+                        Lomé, TOGO
+                    </p>
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;">
+                        <i class="fas fa-phone me-2" style="color: var(--gold);"></i>
+                        +228 22 XX XX XX
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        <i class="fas fa-envelope me-2" style="color: var(--gold);"></i>
+                        contact@gashbank.com
+                    </p>
+                </div>
+                
+                <div class="col-lg-3 col-md-4">
+                    <h5>Suivez-nous</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" style="font-size: 1.3rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="font-size: 1.3rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="font-size: 1.3rem;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="font-size: 1.3rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; {% now "Y" %} GASH BANK. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

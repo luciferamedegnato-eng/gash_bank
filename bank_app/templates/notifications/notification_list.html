@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Mes Notifications{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item active">Notifications</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-bell me-2"></i>Mes Notifications
+                </h5>
+                {% if notifications %}
+                <a href="?mark_all_read=true" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-check-double me-1"></i>Tout marquer comme lu
+                </a>
+                {% endif %}
+            </div>
+            <div class="card-body p-0">
+                {% if notifications %}
+                <div class="list-group list-group-flush">
+                    {% for notification in notifications %}
+                    <div class="list-group-item {% if not notification.is_read %}bg-light{% endif %}">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    {% if notification.priority == 'urgent' %}
+                                    <i class="fas fa-exclamation-circle text-danger fa-2x"></i>
+                                    {% elif notification.priority == 'high' %}
+                                    <i class="fas fa-exclamation-triangle text-warning fa-2x"></i>
+                                    {% elif notification.notification_type == 'transaction' %}
+                                    <i class="fas fa-exchange-alt text-success fa-2x"></i>
+                                    {% elif notification.notification_type == 'account' %}
+                                    <i class="fas fa-wallet text-primary fa-2x"></i>
+                                    {% elif notification.notification_type == 'security' %}
+                                    <i class="fas fa-shield-alt text-info fa-2x"></i>
+                                    {% else %}
+                                    <i class="fas fa-bell text-secondary fa-2x"></i>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <div class="d-flex align-items-center mb-1">
+                                        <h6 class="mb-0 me-2">{{ notification.title }}</h6>
+                                        {% if not notification.is_read %}
+                                        <span class="badge bg-primary">Nouveau</span>
+                                        {% endif %}
+                                        <span class="badge bg-{% if notification.priority == 'urgent' %}danger{% elif notification.priority == 'high' %}warning{% elif notification.priority == 'medium' %}info{% else %}secondary{% endif %} ms-2">
+                                            {{ notification.get_priority_display }}
+                                        </span>
+                                    </div>
+                                    <p class="mb-2">{{ notification.message }}</p>
+                                    <small class="text-muted">
+                                        <i class="far fa-clock me-1"></i>{{ notification.created_at|date:"d/m/Y H:i" }}
+                                    </small>
+                                </div>
+                            </div>
+                            {% if not notification.is_read %}
+                            <a href="#" class="btn btn-sm btn-outline-secondary mark-read-btn" 
+                               data-notification-id="{{ notification.pk }}"
+                               title="Marquer comme lu">
+                                <i class="fas fa-check"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>
+                    <h5>Aucune notification</h5>
+                    <p class="text-muted">Vous n'avez aucune notification pour le moment.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mark individual notification as read
+        const markReadButtons = document.querySelectorAll('.mark-read-btn');
+        markReadButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const notificationId = this.getAttribute('data-notification-id');
+                
+                fetch(`/notifications/${notificationId}/mark-read/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken'),
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        this.closest('.list-group-item').classList.remove('bg-light');
+                        this.remove();
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            });
+        });
+    });
+    
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+</script>
+{% endblock %}
+

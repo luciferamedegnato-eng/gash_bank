@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block page_title %}Paramètres{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item active">Paramètres</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<style>
+    /* Settings page styles */
+    .settings-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
+    .settings-card .card-header {
+        background: linear-gradient(135deg, #4a6fa5, #34517b);
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        border: none;
+        padding: 20px;
+    }
+    .settings-card .card-header h5 {
+        margin: 0;
+        font-weight: 600;
+    }
+    .settings-card .card-body {
+        padding: 25px;
+    }
+    .nav-pills .nav-link {
+        color: #4a6fa5;
+        border-radius: 10px;
+        padding: 12px 20px;
+        margin-bottom: 5px;
+        transition: all 0.3s;
+    }
+    .nav-pills .nav-link:hover {
+        background: rgba(74, 111, 165, 0.1);
+    }
+    .nav-pills .nav-link.active {
+        background: #4a6fa5;
+        color: white;
+    }
+    .nav-pills .nav-link i {
+        margin-right: 10px;
+    }
+    .form-section-title {
+        color: #4a6fa5;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #4a6fa5;
+    }
+    .form-check-input:checked {
+        background-color: #4a6fa5;
+        border-color: #4a6fa5;
+    }
+</style>
+
+<div class="row">
+    <!-- Settings Navigation -->
+    <div class="col-md-3">
+        <div class="settings-card">
+            <div class="card-body p-0">
+                <nav class="nav nav-pills flex-column p-3">
+                    <a class="nav-link active" href="#profile-section" data-bs-toggle="pill">
+                        <i class="fas fa-user"></i>Profil
+                    </a>
+                    <a class="nav-link" href="#security-section" data-bs-toggle="pill">
+                        <i class="fas fa-lock"></i>Sécurité
+                    </a>
+                    <a class="nav-link" href="#notifications-section" data-bs-toggle="pill">
+                        <i class="fas fa-bell"></i>Notifications
+                    </a>
+                    <a class="nav-link" href="#preferences-section" data-bs-toggle="pill">
+                        <i class="fas fa-sliders-h"></i>Préférences
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Content -->
+    <div class="col-md-9">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="tab-content">
+                <!-- Profile Section -->
+                <div class="tab-pane fade show active" id="profile-section">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-user me-2"></i>Informations Personnelles</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="form-section-title">Coordonnées</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Prénom</label>
+                                    <input type="text" name="first_name" class="form-control" value="{{ user.first_name }}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Nom</label>
+                                    <input type="text" name="last_name" class="form-control" value="{{ user.last_name }}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" value="{{ user.email }}" disabled>
+                                    <small class="text-muted">L'email ne peut pas être modifié</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Téléphone</label>
+                                    <input type="tel" name="phone" class="form-control" value="{{ user.phone|default:'' }}">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Adresse</label>
+                                <textarea name="address" class="form-control" rows="3">{{ user.address|default:'' }}</textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Date de naissance</label>
+                                    <input type="date" name="date_of_birth" class="form-control" value="{{ user.date_of_birth|date:'Y-m-d'|default:'' }}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="tab-pane fade" id="security-section">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-lock me-2"></i>Sécurité</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="form-section-title">Changer le mot de passe</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Mot de passe actuel</label>
+                                    <input type="password" name="old_password" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Nouveau mot de passe</label>
+                                    <input type="password" name="new_password1" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Confirmer le mot de passe</label>
+                                    <input type="password" name="new_password2" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <h6 class="form-section-title mt-4">Sécurité du compte</h6>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="two_factor" name="two_factor">
+                                    <label class="form-check-label" for="two_factor">
+                                        Activer l'authentification à deux facteurs
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="session_timeout" name="session_timeout" checked>
+                                    <label class="form-check-label" for="session_timeout">
+                                        Déconnexion automatique après 30 minutes d'inactivité
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="tab-pane fade" id="notifications-section">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-bell me-2"></i>Notifications</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="form-section-title">Préférences de notification</h6>
+                            
+                            <div class="mb-4">
+                                <label class="form-label"> canal de notification</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="notify_email" name="notify_email" checked>
+                                    <label class="form-check-label" for="notify_email">
+                                        <i class="fas fa-envelope me-2"></i>Notifications par email
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="notify_sms" name="notify_sms">
+                                    <label class="form-check-label" for="notify_sms">
+                                        <i class="fas fa-sms me-2"></i>Notifications par SMS
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <h6 class="form-section-title">Types de notifications</h6>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="notify_transactions" name="notify_transactions" checked>
+                                    <label class="form-check-label" for="notify_transactions">
+                                        Transactions (dépôts, retraits, virements)
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="notify_account" name="notify_account" checked>
+                                    <label class="form-check-label" for="notify_account">
+                                        Activité du compte (connexion, modifications)
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="notify_promotions" name="notify_promotions">
+                                    <label class="form-check-label" for="notify_promotions">
+                                        Offres et promotions
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="notify_security" name="notify_security" checked>
+                                    <label class="form-check-label" for="notify_security">
+                                        Alertes de sécurité
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences Section -->
+                <div class="tab-pane fade" id="preferences-section">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-sliders-h me-2"></i>Préférences</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="form-section-title">Langue et affichage</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Langue</label>
+                                    <select class="form-select" name="language">
+                                        <option value="fr" selected>Français</option>
+                                        <option value="en">English</option>
+                                        <option value="es">Español</option>
+                                        <option value="ar">العربية</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Fuseau horaire</label>
+                                    <select class="form-select" name="timezone">
+                                        <option value="Europe/Paris" selected>Europe/Paris (CET)</option>
+                                        <option value="Europe/London">Europe/London (GMT)</option>
+                                        <option value="America/New_York">America/New_York (EST)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <h6 class="form-section-title mt-4">Devise</h6>
+                            <div class="mb-3">
+                                <select class="form-select" name="currency" style="max-width: 300px;">
+                                    <option value="EUR" selected>Euro (EUR)</option>
+                                    <option value="USD">Dollar américain (USD)</option>
+                                    <option value="GBP">Livre sterling (GBP)</option>
+                                </select>
+                            </div>
+                            
+                            <h6 class="form-section-title mt-4">Apparence</h6>
+                            <div class="mb-3">
+                                <label class="form-label">Thème</label>
+                                <div class="d-flex gap-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="theme" id="theme_light" value="light" checked>
+                                        <label class="form-check-label" for="theme_light">
+                                            <i class="fas fa-sun me-1"></i>Clair
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="theme" id="theme_dark" value="dark">
+                                        <label class="form-check-label" for="theme_dark">
+                                            <i class="fas fa-moon me-1"></i>Sombre
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Save Button -->
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                        </button>
+                        <a href="{% url 'profile' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Annuler
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle tab switching via URL hash
+        const hash = window.location.hash;
+        if (hash) {
+            const tab = document.querySelector(`a[href="${hash}"]`);
+            if (tab) {
+                tab.click();
+            }
+        }
+        
+        // Update URL hash when tab changes
+        document.querySelectorAll('.nav-pills .nav-link').forEach(link => {
+            link.addEventListener('shown.bs.tab', function(e) {
+                const targetId = e.target.getAttribute('href');
+                history.replaceState(null, null, targetId);
+            });
+        });
+    });
+</script>
+{% endblock %}
+

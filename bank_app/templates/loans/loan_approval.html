@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block page_title %}Approbation du Prêt{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'loan_list' %}">Prêts</a></li>
+        <li class="breadcrumb-item active">Approbation</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<style>
+    .loan-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        margin-bottom: 20px;
+    }
+    .loan-card .card-header {
+        background: linear-gradient(135deg, #4a6fa5, #34517b);
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        border: none;
+        padding: 20px;
+    }
+    .loan-info-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .loan-info-item:last-child {
+        border-bottom: none;
+    }
+    .loan-info-label {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-bottom: 5px;
+    }
+    .loan-info-value {
+        font-size: 1rem;
+        color: #333;
+        font-weight: 500;
+    }
+    .approval-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+    .approval-card .card-header {
+        background: white;
+        border-bottom: 2px solid #4a6fa5;
+        border-radius: 15px 15px 0 0 !important;
+        padding: 20px;
+    }
+    .btn-approve {
+        background: #4a6fa5;
+        border-color: #4a6fa5;
+    }
+    .btn-approve:hover {
+        background: #34517b;
+        border-color: #34517b;
+    }
+    .btn-reject {
+        background: #dc3545;
+        border-color: #dc3545;
+    }
+    .btn-reject:hover {
+        background: #c82333;
+        border-color: #c82333;
+    }
+</style>
+
+<div class="row">
+    <!-- Loan Details -->
+    <div class="col-md-7">
+        <div class="card loan-card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-file-contract me-2"></i>Détails du Prêt
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="loan-info-item">
+                            <div class="loan-info-label">ID Prêt</div>
+                            <div class="loan-info-value">{{ loan.loan_id }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="loan-info-item">
+                            <div class="loan-info-label">Client</div>
+                            <div class="loan-info-value">
+                                <a href="{% url 'customer_detail' loan.customer.customer_id %}">
+                                    {{ loan.customer.user.get_full_name }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="loan-info-item">
+                            <div class="loan-info-label">Type de Prêt</div>
+                            <div class="loan-info-value">{{ loan.get_loan_type_display }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="loan-info-item">
+                            <div class="loan-info-label">Montant demandé</div>
+                            <div class="loan-info-value fw-bold">{{ loan.principal_amount|floatformat:2 }} CFA</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="loan-info-item">
+                            <div class="loan-info-label">Taux d'intérêt</div>
+                            <div class="loan-info-value">{{ loan.interest_rate }}%</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="loan-info-item">
+                            <div class="loan-info-label">Durée</div>
+                            <div class="loan-info-value">{{ loan.tenure_months }} mois</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="loan-info-item">
+                            <div class="loan-info-label">Mensualité (EMI)</div>
+                            <div class="loan-info-value text-success">{{ loan.emi_amount|floatformat:2 }} CFA</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="loan-info-item">
+                            <div class="loan-info-label">Revenu annuel du client</div>
+                            <div class="loan-info-value">{{ loan.customer.annual_income|floatformat:2 }} CFA</div>
+                        </div>
+                    </div>
+                </div>
+                {% if loan.notes %}
+                <div class="loan-info-item">
+                    <div class="loan-info-label">Notes</div>
+                    <div class="loan-info-value">{{ loan.notes }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval Form -->
+    <div class="col-md-5">
+        <div class="card approval-card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-gavel me-2"></i>Prendre une Décision
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Action</label>
+                        <div class="d-flex gap-3">
+                            <div class="form-check flex-fill">
+                                <input class="form-check-input" type="radio" name="action" id="action_approve" value="approve" checked>
+                                <label class="form-check-label btn btn-outline-success w-100" for="action_approve">
+                                    <i class="fas fa-check me-2"></i>Approuver
+                                </label>
+                            </div>
+                            <div class="form-check flex-fill">
+                                <input class="form-check-input" type="radio" name="action" id="action_reject" value="reject">
+                                <label class="form-check-label btn btn-outline-danger w-100" for="action_reject">
+                                    <i class="fas fa-times me-2"></i>Rejeter
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="reason" class="form-label fw-bold">Motif de la décision</label>
+                        <textarea name="reason" id="reason" class="form-control" rows="4" placeholder="Entrez le motif de votre décision..."></textarea>
+                        <small class="text-muted">Obligatoire en cas de rejet</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Valider la décision
+                        </button>
+                        <a href="{% url 'loan_list' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Info Box -->
+        <div class="card mt-4">
+            <div class="card-body bg-light">
+                <h6><i class="fas fa-info-circle me-2"></i>Information</h6>
+                <p class="mb-0 small">
+                    En approuvant ce prêt, un compte de prêt sera créé pour le client 
+                    et une notification lui sera envoyée.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

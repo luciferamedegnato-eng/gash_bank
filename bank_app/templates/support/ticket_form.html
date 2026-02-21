@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Ouvrir un Ticket{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Ouvrir un Ticket</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary">Envoyer</button>
+    </form>
+</div>
+{% endblock %}

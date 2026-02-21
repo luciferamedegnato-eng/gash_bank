@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Détails de l'Employé - {{ employee.employee_id }}{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'employee_list' %}">Employés</a></li>
+        <li class="breadcrumb-item active">{{ employee.employee_id }}</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Employee Information -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="avatar mx-auto mb-3 bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                    {{ employee.user.first_name|slice:1 }}{{ employee.user.last_name|slice:1 }}
+                </div>
+                <h4 class="mb-1">{{ employee.user.get_full_name }}</h4>
+                <p class="text-muted mb-3">{{ employee.employee_id }}</p>
+                
+                <div class="d-flex justify-content-center gap-2">
+                    <span class="badge bg-primary">{{ employee.get_department_display }}</span>
+                    <span class="badge bg-info">{{ employee.get_designation_display }}</span>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h5 class="mb-0 text-primary">{{ employee.user.date_joined|date:"d/m/Y" }}</h5>
+                        <small class="text-muted">Inscription</small>
+                    </div>
+                    <div class="col-6">
+                        <h5 class="mb-0 text-success">{{ employee.salary|floatformat:0 }} CFA</h5>
+                        <small class="text-muted">Salaire</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Information -->
+        <div class="card mt-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-address-card me-2"></i>Coordonnées</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="fas fa-envelope text-muted me-2"></i>
+                        <a href="mailto:{{ employee.user.email }}">{{ employee.user.email }}</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone text-muted me-2"></i>
+                        {{ employee.user.phone|default:'Non disponible' }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="card mt-4 border-danger">
+            <div class="card-header bg-danger text-white">
+                <h6 class="mb-0"><i class="fas fa-cogs me-2"></i>Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'employee_delete' employee.employee_id %}" class="btn btn-danger">
+                        <i class="fas fa-trash me-2"></i>Supprimer cet employé
+                    </a>
+                </div>
+                <small class="text-muted">Cette action est irréversible.</small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Additional Information -->
+    <div class="col-md-8">
+        <!-- Professional Details -->
+        <div class="card">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-briefcase me-2"></i>Informations Professionnelles</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-2">
+                            <strong>Département :</strong> {{ employee.get_department_display }}
+                        </p>
+                        <p class="mb-2">
+                            <strong>Fonction :</strong> {{ employee.get_designation_display }}
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-2">
+                            <strong>Date d'embauche :</strong> {{ employee.date_of_joining|date:"d/m/Y" }}
+                        </p>
+                        <p class="mb-0">
+                            <strong>Salaire :</strong> {{ employee.salary|floatformat:2 }} CFA
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Account Information -->
+        <div class="card mt-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-user-circle me-2"></i>Informations du Compte</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <strong>Email :</strong> {{ employee.user.email }}
+                    </li>
+                    <li class="mb-2">
+                        <strong>Nom :</strong> {{ employee.user.first_name }} {{ employee.user.last_name }}
+                    </li>
+                    <li>
+                        <strong>Statut du compte :</strong> 
+                        {% if employee.user.is_active %}
+                        <span class="badge bg-success">Actif</span>
+                        {% else %}
+                        <span class="badge bg-danger">Inactif</span>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Activity -->
+        <div class="card mt-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-history me-2"></i>Activité</h6>
+            </div>
+            <div class="card-body">
+                <ul class="timeline">
+                    <li class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <p class="mb-0">Employé créé</p>
+                            <small class="text-muted">{{ employee.created_at|date:"d/m/Y H:i" }}</small>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-marker bg-primary"></div>
+                        <div class="timeline-content">
+                            <p class="mb-0">Date d'embauche</p>
+                            <small class="text-muted">{{ employee.date_of_joining|date:"d/m/Y" }}</small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .timeline {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .timeline-item {
+        position: relative;
+        padding-left: 30px;
+        padding-bottom: 20px;
+    }
+    .timeline-item:last-child {
+        padding-bottom: 0;
+    }
+    .timeline-marker {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+    .timeline-item:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 15px;
+        width: 2px;
+        height: calc(100% - 5px);
+        background-color: #e0e0e0;
+    }
+</style>
+{% endblock %}
+

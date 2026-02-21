@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Inscription - GASH BANK{% endblock %}
+
+{% block extra_css %}
+<style>
+    .register-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+    }
+    .register-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        width: 100%;
+        max-width: 550px;
+    }
+    .register-logo {
+        font-size: 2rem;
+        color: #667eea;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-logo mb-3">
+            <i class="fas fa-university"></i>
+            <h4 class="d-inline ms-2">GASH BANK</h4>
+        </div>
+        <h4 class="text-center mb-4">Créer un compte</h4>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <h5 class="text-primary mb-3">Informations personnelles</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.first_name|as_crispy_field }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.last_name|as_crispy_field }}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                {{ form.email|as_crispy_field }}
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.phone|as_crispy_field }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.date_of_birth|as_crispy_field }}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                {{ form.address|as_crispy_field }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.profile_photo|as_crispy_field }}
+            </div>
+            
+            <h5 class="text-primary mb-3 mt-4">Informations de connexion</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.password|as_crispy_field }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.confirm_password|as_crispy_field }}
+                </div>
+            </div>
+            
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>Créer mon compte
+                </button>
+            </div>
+            
+            <div class="text-center mt-3">
+                <a href="{% url 'login' %}" class="text-decoration-none">
+                    Déjà inscrit ? Se connecter
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

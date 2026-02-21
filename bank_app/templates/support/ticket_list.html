@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Tickets de Support{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Tickets</h2>
+    <a href="{% url 'ticket_create' %}" class="btn btn-primary mb-3">Ouvrir un ticket</a>
+
+    <div class="list-group">
+        {% for ticket in tickets %}
+        <a href="{% url 'ticket_detail' ticket.ticket_id %}" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ ticket.subject }}</h5>
+                <small class="text-muted">{{ ticket.created_at|date:"d/m/Y H:i" }}</small>
+            </div>
+            <p class="mb-1">{{ ticket.message|truncatechars:120 }}</p>
+            <small>Status: {{ ticket.get_status_display }} — Priorité: {{ ticket.get_priority_display }}</small>
+        </a>
+        {% empty %}
+        <div class="text-muted">Aucun ticket</div>
+        {% endfor %}
+    </div>
+
+    {% if tickets.has_other_pages %}
+    <nav aria-label="pagination">
+        <ul class="pagination mt-3">
+            {% if tickets.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ tickets.previous_page_number }}">Précédent</a></li>
+            {% endif %}
+            {% for i in tickets.paginator.page_range %}
+            <li class="page-item {% if tickets.number == i %}active{% endif %}"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+            {% endfor %}
+            {% if tickets.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ tickets.next_page_number }}">Suivant</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

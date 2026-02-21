@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Tableau de Bord Employé{% endblock %}
+
+{% block content %}
+<style>
+    /* Reduced color scheme for employee dashboard */
+    .welcome-card {
+        background: linear-gradient(135deg, #4a6fa5, #34517b) !important;
+    }
+    .stat-value {
+        color: #4a6fa5;
+    }
+    .stat-card-link:hover {
+        background: #4a6fa5;
+    }
+    .stat-card-link:hover i {
+        color: #fff !important;
+    }
+    .stat-card-link:hover h5 {
+        color: #fff !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card welcome-card text-white">
+            <div class="card-body">
+                <h3>Bienvenue, {{ employee.user.get_full_name }}!</h3>
+                <p class="mb-0">{{ employee.get_department_display }} - {{ employee.get_designation_display }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="stat-value">{{ pending_customers }}</h2>
+                <p class="text-muted">Clients à traiter</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <a href="{% url 'customer_list' %}" class="card text-decoration-none stat-card-link">
+            <div class="card-body text-center">
+                <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                <h5>Gérer les Clients</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{% url 'transaction_list' %}" class="card text-decoration-none stat-card-link">
+            <div class="card-body text-center">
+                <i class="fas fa-exchange-alt fa-3x text-primary mb-3"></i>
+                <h5>Voir les Transactions</h5>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Clients Récents</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID Client</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Date de création</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for customer in recent_customers %}
+                            <tr>
+                                <td>{{ customer.customer_id }}</td>
+                                <td>{{ customer.user.get_full_name }}</td>
+                                <td>{{ customer.user.email }}</td>
+                                <td>{{ customer.created_at|date:"d/m/Y" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center">Aucun client récent</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

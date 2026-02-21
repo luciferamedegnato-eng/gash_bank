@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Liste des Comptes{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item active">Comptes</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <a href="{% url 'account_create' %}" class="btn btn-primary">
+            <i class="fas fa-wallet me-2"></i>Nouveau Compte
+        </a>
+    </div>
+    <div class="col-md-4">
+        <form method="get" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" 
+                   placeholder="Rechercher..." 
+                   value="{{ request.GET.search|default:'' }}">
+            <select name="status" class="form-select" style="width: auto;">
+                <option value="">Tous les statuts</option>
+                <option value="active" {% if request.GET.status == 'active' %}selected{% endif %}>Actif</option>
+                <option value="inactive" {% if request.GET.status == 'inactive' %}selected{% endif %}>Inactif</option>
+                <option value="frozen" {% if request.GET.status == 'frozen' %}selected{% endif %}>Bloqué</option>
+                <option value="closed" {% if request.GET.status == 'closed' %}selected{% endif %}>Fermé</option>
+            </select>
+            <button type="submit" class="btn btn-outline-primary">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover" id="accountTable">
+                <thead>
+                    <tr>
+                        <th>Numéro de Compte</th>
+                        <th>Client</th>
+                        <th>Type</th>
+                        <th>Solde</th>
+                        <th>Statut</th>
+                        <th>Date d'ouverture</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for account in accounts %}
+                    <tr>
+                        <td>
+                            <strong>{{ account.account_number }}</strong>
+                        </td>
+                        <td>
+                            <a href="{% url 'customer_detail' account.customer.customer_id %}">
+                                {{ account.customer.user.get_full_name }}
+                            </a>
+                        </td>
+                        <td>{{ account.get_account_type_display }}</td>
+                        <td class="text-success fw-bold">{{ account.balance|floatformat:2 }} CFA</td>
+                        <td>
+                            <span class="badge bg-{% if account.status == 'active' %}success{% elif account.status == 'frozen' %}warning{% elif account.status == 'closed' %}secondary{% else %}info{% endif %}">
+                                {{ account.get_status_display }}
+                            </span>
+                        </td>
+                        <td>{{ account.opened_at|date:"d/m/Y" }}</td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="{% url 'account_detail' account.account_number %}" 
+                                   class="btn btn-sm btn-primary" title="Voir">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'account_status' account.account_number %}" 
+                                   class="btn btn-sm btn-warning" title="Statut">
+                                    <i class="fas fa-cog"></i>
+                                </a>
+                                <a href="{% url 'deposit' account.account_number %}" 
+                                   class="btn btn-sm btn-success" title="Dépôt">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                                <a href="{% url 'withdrawal' account.account_number %}" 
+                                   class="btn btn-sm btn-danger" title="Retrait">
+                                    <i class="fas fa-minus"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+                            <div class="empty-state">
+                                <i class="fas fa-wallet"></i>
+                                <h4>Aucun compte trouvé</h4>
+                                <p>Aucun compte ne correspond à votre recherche.</p>
+                                <a href="{% url 'account_create' %}" class="btn btn-primary">
+                                    <i class="fas fa-wallet me-2"></i>Créer le premier compte
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if accounts.paginator.num_pages > 1 %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if accounts.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ accounts.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+                {% endif %}
+                
+                {% for num in accounts.paginator.page_range %}
+                {% if accounts.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% elif num > accounts.number|add:'-3' and num < accounts.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+                
+                {% if accounts.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ accounts.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

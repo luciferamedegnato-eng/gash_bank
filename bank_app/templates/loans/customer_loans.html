@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Mes Prêts{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'customer_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item active">Mes Prêts</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Loans Summary -->
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1">Total des Prêts</h6>
+                        <h2 class="mb-0">{{ loans|length }}</h2>
+                    </div>
+                    <i class="fas fa-file-contract fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informations</h6>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-0">
+                    Voici la liste de tous vos prêts. Cliquez sur un prêt pour voir les détails.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loans List -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-file-contract me-2"></i>Mes Prêts</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if loans %}
+                <div class="list-group list-group-flush">
+                    {% for loan in loans %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <h6 class="mb-0 me-2">{{ loan.loan_id }}</h6>
+                                    <span class="badge bg-{% if loan.status == 'approved' or loan.status == 'active' %}success{% elif loan.status == 'pending' %}warning{% elif loan.status == 'rejected' or loan.status == 'defaulted' %}danger{% else %}secondary{% endif %}">
+                                        {{ loan.get_status_display }}
+                                    </span>
+                                </div>
+                                <p class="mb-1">
+                                    <strong>Type :</strong> {{ loan.get_loan_type_display }}
+                                </p>
+                                <p class="mb-1">
+                                    <strong>Montant :</strong> {{ loan.principal_amount|floatformat:2 }} CFA
+                                </p>
+                                <p class="mb-0">
+                                    <strong>Mensualité :</strong> 
+                                    <span class="text-success">{{ loan.emi_amount|floatformat:2 }} CFA</span>
+                                    / mois
+                                </p>
+                            </div>
+                            <div class="text-end">
+                                <p class="mb-1">
+                                    <small class="text-muted">Taux d'intérêt</small>
+                                    <br>
+                                    <strong>{{ loan.interest_rate }}%</strong>
+                                </p>
+                                <p class="mb-0">
+                                    <small class="text-muted">Durée</small>
+                                    <br>
+                                    <strong>{{ loan.tenure_months }} mois</strong>
+                                </p>
+                            </div>
+                        </div>
+                        {% if loan.status == 'active' %}
+                        <div class="mt-3">
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 25%;">
+                                </div>
+                            </div>
+                            <small class="text-muted">Prochain échéance dans 15 jours</small>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-file-contract fa-3x text-muted mb-3"></i>
+                    <h5>Aucun prêt</h5>
+                    <p class="text-muted">Vous n'avez pas de prêt en cours.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

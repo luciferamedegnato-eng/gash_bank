@@ -1,0 +1,45 @@
+/* Dark premium black + blue theme for admin visual dashboard */
+:root{
+  --bg-1: #060611;
+  --bg-2: linear-gradient(180deg,#060711 0%, #071129 70%);
+  --card: rgba(8,14,30,0.9);
+  --muted: #9aaecf;
+  --accent: #0ea5ff;
+  --accent-2: #1e3a8a;
+  --ok: #34d399;
+  --todo: #f59e0b;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:36px;background:var(--bg-1);background-image:var(--bg-2);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#e6f0ff;font-size:15px;line-height:1.5}
+.container{max-width:1100px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.header h1{font-size:20px;margin:0;color:#e6f0ff}
+.header .meta{font-size:13px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 12px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--accent)}
+ul{padding-left:18px;margin:8px 0}
+li{margin:8px 0;color:#cfe7ff}
+.tag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:13px}
+.ok{background:rgba(52,211,153,0.08);color:var(--ok);font-weight:700}
+.todo{background:rgba(245,158,11,0.06);color:var(--todo);font-weight:700}
+.meta{font-size:13px;color:var(--muted)}
+.commands{background:rgba(255,255,255,0.02);border-radius:8px;padding:12px;color:#cfe7ff;overflow:auto}
+.commands code{display:block;color:var(--accent);background:transparent;padding:6px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:#021028;text-decoration:none;font-weight:700}
+.btn.small{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.small{font-size:13px}
+.footer{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:520px){body{padding:18px}.header{flex-direction:column;align-items:flex-start;gap:8px}}
+
+/* Animated background container */
+.bg-anim{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.14}
+.bg-anim svg{width:100%;height:100%;display:block}
+
+/* Ensure main content sits above background */
+.container{position:relative;z-index:1}
+
+/* Reduce animation intensity on small screens */
+@media (max-width:720px){.bg-anim{opacity:0.08}.bg-anim svg{transform:scale(0.9)}}

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Modifier le Statut du Compte{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'account_list' %}">Comptes</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'account_detail' account.account_number %}">{{ account.account_number }}</a></li>
+        <li class="breadcrumb-item active">Modifier Statut</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-cog me-2"></i>Modifier le Statut du Compte
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Current Status -->
+                <div class="alert alert-{% if account.status == 'active' %}success{% elif account.status == 'frozen' %}warning{% elif account.status == 'closed' %}secondary{% else %}info{% endif %} mb-4">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-info-circle fa-2x me-3"></i>
+                        <div>
+                            <strong>Statut actuel :</strong> {{ account.get_status_display }}
+                            <br>
+                            <small>Solde : {{ account.balance|floatformat:2 }} CFA</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Nouveau Statut</label>
+                        <select name="status" class="form-select" required>
+                            <option value="">Sélectionner un statut</option>
+                            <option value="active" {% if account.status == 'active' %}selected{% endif %}>Actif</option>
+                            <option value="inactive" {% if account.status == 'inactive' %}selected{% endif %}>Inactif</option>
+                            <option value="frozen" {% if account.status == 'frozen' %}selected{% endif %}>Bloqué</option>
+                            <option value="closed" {% if account.status == 'closed' %}selected{% endif %}>Fermé</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Status Descriptions -->
+                    <div class="alert alert-light mb-4">
+                        <h6><i class="fas fa-info-circle me-2"></i>Descriptions des statuts :</h6>
+                        <ul class="mb-0">
+                            <li><strong>Actif :</strong> Le compte fonctionne normalement, toutes les opérations sont autorisées.</li>
+                            <li><strong>Inactif :</strong> Le compte est inactif, aucune opération n'est autorisée.</li>
+                            <li><strong>Bloqué :</strong> Le compte est temporairement bloqué (par exemple en cas de suspicion de fraude).</li>
+                            <li><strong>Fermé :</strong> Le compte est définitivement fermé, aucune opération n'est possible.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'account_detail' account.account_number %}" class="btn btn-outline-secondary me-md-2">
+                            <i class="fas fa-arrow-left me-1"></i>Retour
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

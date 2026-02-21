@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Détails Archive - {{ archive.original_customer_id }}{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'archive_list' %}">Archives</a></li>
+        <li class="breadcrumb-item active">{{ archive.original_customer_id }}</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-archive me-2"></i>Détails de l'Archive
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="border-bottom pb-2 mb-3">Informations du Client</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>ID Original:</strong></td>
+                                <td>{{ archive.original_customer_id }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nom:</strong></td>
+                                <td>{{ archive.customer_name }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email:</strong></td>
+                                <td>{{ archive.customer_email }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Téléphone:</strong></td>
+                                <td>{{ archive.customer_phone|default:"Non défini" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Adresse:</strong></td>
+                                <td>{{ archive.customer_address|default:"Non définie" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Profession:</strong></td>
+                                <td>{{ archive.occupation|default:"Non définie" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Revenu annuel:</strong></td>
+                                <td>{{ archive.annual_income|floatformat:2 }} CFA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Type de pièce d'identité:</strong></td>
+                                <td>{{ archive.id_proof_type|default:"Non défini" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Numéro de pièce:</strong></td>
+                                <td>{{ archive.id_proof_number|default:"Non défini" }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="border-bottom pb-2 mb-3">Informations d'Archivage</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>ID Archive:</strong></td>
+                                <td>{{ archive.archive_id }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Archivé par:</strong></td>
+                                <td>{{ archive.archived_by.get_full_name|default:archive.archived_by.email }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Date d'archivage:</strong></td>
+                                <td>{{ archive.archived_at|date:"d/m/Y H:i" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Motif:</strong></td>
+                                <td>{{ archive.archive_reason|default:"Non spécifié" }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                {% if accounts_data %}
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5 class="border-bottom pb-2 mb-3">
+                            <i class="fas fa-university me-2"></i>Comptes Archivés ({{ accounts_data|length }})
+                        </h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Numéro de Compte</th>
+                                        <th>Type</th>
+                                        <th>Solde</th>
+                                        <th>Statut</th>
+                                        <th>Date d'ouverture</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for account in accounts_data %}
+                                    <tr>
+                                        <td>{{ account.account_number }}</td>
+                                        <td>{{ account.account_type }}</td>
+                                        <td>{{ account.balance }} CFA</td>
+                                        <td>
+                                            <span class="badge bg-secondary">{{ account.status }}</span>
+                                        </td>
+                                        <td>{{ account.opened_at }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="mt-4">
+                    <a href="{% url 'archive_list' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Retour aux Archives
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

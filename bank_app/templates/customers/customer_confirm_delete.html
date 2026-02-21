@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Confirmer la Suppression - {{ customer.customer_id }}{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'customer_list' %}">Clients</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'customer_detail' customer.customer_id %}">{{ customer.customer_id }}</a></li>
+        <li class="breadcrumb-item active">Archiver</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmer l'Archivage
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="avatar mx-auto mb-3 bg-danger text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; font-size: 2rem;">
+                        {{ customer.user.first_name|slice:1 }}{{ customer.user.last_name|slice:1 }}
+                    </div>
+                    <h4>{{ customer.user.get_full_name }}</h4>
+                    <p class="text-muted">{{ customer.customer_id }}</p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-warning me-2"></i>
+                    <strong>Attention!</strong> Cette action est irréversible. Les données du client seront conservées dans les archives et uniquement accessibles à l'administrateur.
+                </div>
+                
+                <div class="mb-3">
+                    <p><strong>Informations du client:</strong></p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i>{{ customer.user.email }}</li>
+                        <li><i class="fas fa-phone me-2"></i>{{ customer.user.phone|default:"Non défini" }}</li>
+                        <li><i class="fas fa-briefcase me-2"></i>{{ customer.occupation|default:"Non défini" }}</li>
+                        <li><i class="fas fa-calendar me-2"></i>Créé le: {{ customer.created_at|date:"d/m/Y" }}</li>
+                    </ul>
+                </div>
+                
+                {% with account_count=customer.accounts.count %}
+                {% if account_count > 0 %}
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Note:</strong> Ce client possède {{ account_count }} compte(s). Les informations des comptes seront également archivées.
+                </div>
+                {% endif %}
+                {% endwith %}
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="reason" class="form-label">Motif de l'archivage (optionnel)</label>
+                        <textarea class="form-control" id="reason" name="reason" rows="2" placeholder="Entrez le motif de l'archivage..."></textarea>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-archive me-2"></i>Archiver le Client
+                        </button>
+                        <a href="{% url 'customer_detail' customer.customer_id %}" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i>Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

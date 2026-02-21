@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Détail du Ticket{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>{{ ticket.subject }}</h2>
+    <p class="text-muted">Ticket: {{ ticket.ticket_id }} — Ouvert le {{ ticket.created_at|date:"d/m/Y H:i" }}</p>
+    <div class="card mb-3">
+        <div class="card-body">
+            <p>{{ ticket.message }}</p>
+            <p><strong>Status:</strong> {{ ticket.get_status_display }} — <strong>Priorité:</strong> {{ ticket.get_priority_display }}</p>
+        </div>
+    </div>
+
+    <h4>Réponses</h4>
+    {% for reply in replies %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <p>{{ reply.message }}</p>
+            <small class="text-muted">Par {{ reply.author.get_full_name }} le {{ reply.created_at|date:"d/m/Y H:i" }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <div class="text-muted">Aucune réponse</div>
+    {% endfor %}
+
+    <h4 class="mt-4">Ajouter une réponse</h4>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success">Répondre</button>
+    </form>
+</div>
+{% endblock %}

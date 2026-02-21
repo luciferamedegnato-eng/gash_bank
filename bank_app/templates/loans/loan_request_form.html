@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block page_title %}Demander un Prêt{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'customer_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item active">Demander un Prêt</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<style>
+    .loan-request-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+    .loan-request-card .card-header {
+        background: linear-gradient(135deg, #4a6fa5, #34517b);
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        border: none;
+        padding: 25px;
+        text-align: center;
+    }
+    .info-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .info-box h6 {
+        color: #4a6fa5;
+        margin-bottom: 10px;
+    }
+    .btn-submit {
+        background: #4a6fa5;
+        border-color: #4a6fa5;
+        padding: 12px 30px;
+    }
+    .btn-submit:hover {
+        background: #34517b;
+        border-color: #34517b;
+    }
+    .form-label {
+        font-weight: 500;
+        color: #333;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card loan-request-card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-file-signature me-2"></i>Demande de Prêt
+                </h4>
+                <p class="mb-0 mt-2 opacity-75">Remplissez ce formulaire pour soumettre votre demande</p>
+            </div>
+            <div class="card-body">
+                <!-- Customer Info -->
+                <div class="info-box">
+                    <h6><i class="fas fa-user me-2"></i>Informations du Client</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Nom:</strong> {{ customer.user.get_full_name }}</p>
+                            <p class="mb-1"><strong>Email:</strong> {{ customer.user.email }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Revenu annuel:</strong> {{ customer.annual_income|floatformat:2 }} CFA</p>
+                            <p class="mb-1"><strong>Profession:</strong> {{ customer.occupation|default:"Non renseignée" }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.loan_type|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.principal_amount|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.interest_rate|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.tenure_months|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        {{ form.notes|as_crispy_field }}
+                    </div>
+                    
+                    <!-- Info about process -->
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle me-2"></i>Comment ça marche?</h6>
+                        <ol class="mb-0">
+                            <li>Votre demande sera soumise à l'administration</li>
+                            <li>Vous recevrez une notification lors de la décision</li>
+                            <li>Le prêt sera approuvé ou rejeté avec un motif</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <i class="fas fa-paper-plane me-2"></i>Soumettre la Demande
+                        </button>
+                        <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

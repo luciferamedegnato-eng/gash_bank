@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block page_title %}Dépôt sur {{ account.account_number }}{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Tableau de bord</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'account_list' %}">Comptes</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'account_detail' account.account_number %}">{{ account.account_number }}</a></li>
+        <li class="breadcrumb-item active">Dépôt</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-plus-circle text-success me-2"></i>Effectuer un Dépôt
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Account Info -->
+                <div class="alert alert-light mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ account.account_number }}</strong>
+                            <br>
+                            <small class="text-muted">{{ account.customer.user.get_full_name }}</small>
+                        </div>
+                        <div class="text-end">
+                            <strong class="text-success h4 mb-0">{{ account.balance|floatformat:2 }} CFA</strong>
+                            <br>
+                            <small class="text-muted">Solde actuel</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    {{ form|crispy }}
+                    
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Le montant sera immédiatement crédité sur le compte.
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'account_detail' account.account_number %}" class="btn btn-outline-secondary me-md-2">
+                            <i class="fas fa-arrow-left me-1"></i>Retour
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check me-1"></i>Effectuer le Dépôt
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Focus on amount field
+        document.querySelector('input[name="amount"]').focus();
+        
+        // Format amount input
+        const amountInput = document.querySelector('input[name="amount"]');
+        amountInput.addEventListener('input', function() {
+            let value = this.value.replace(/[^0-9.]/g, '');
+            const parts = value.split('.');
+            if (parts.length > 2) {
+                value = parts[0] + '.' + parts.slice(1).join('');
+            }
+            if (parts[1] && parts[1].length > 2) {
+                value = parts[0] + '.' + parts[1].slice(0, 2);
+            }
+            this.value = value;
+        });
+    });
+</script>
+{% endblock %}
+

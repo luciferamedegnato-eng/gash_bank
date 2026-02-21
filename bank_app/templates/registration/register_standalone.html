@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - GASH BANK</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #B8860B;
+            --gold-light: #DAA520;
+            --dark-navy: #0a1628;
+            --midnight-blue: #1a2744;
+            --soft-silver: #f8f9fa;
+            --text-dark: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--midnight-blue) 50%, #2c3e50 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(184, 134, 11, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(184, 134, 11, 0.1) 0%, transparent 40%);
+            animation: shimmer 15s ease-in-out infinite;
+            z-index: 0;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(2%, 2%); }
+            66% { transform: translate(-1%, 1%); }
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 4px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(184, 134, 11, 0.1);
+            padding: 45px 50px;
+            width: 100%;
+            max-width: 700px;
+            position: relative;
+            z-index: 10;
+            margin: 0 auto;
+        }
+        
+        .register-logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .register-logo .icon-wrapper {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(145deg, var(--gold-primary), var(--gold-light));
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(184, 134, 11, 0.3);
+        }
+        
+        .register-logo i {
+            font-size: 1.6rem;
+            color: white;
+        }
+        
+        .register-logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--dark-navy);
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+        
+        .register-subtitle {
+            text-align: center;
+            color: #6c757d;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold-primary);
+            display: inline-block;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 4px;
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.1);
+            background: white;
+        }
+        
+        .form-control.is-invalid, .form-select.is-invalid {
+            border-color: #dc3545;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .required-field::after {
+            content: '*';
+            color: var(--gold-primary);
+            margin-left: 3px;
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, var(--gold-primary) 0%, #9a7209 100%);
+            border: none;
+            border-radius: 4px;
+            padding: 15px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            color: white;
+            width: 100%;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-register::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-register:hover::before {
+            left: 100%;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(184, 134, 11, 0.4);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #495057;
+            font-size: 0.95rem;
+        }
+        
+        .login-link a {
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .login-link a:hover {
+            color: var(--gold-light);
+            text-decoration: underline;
+        }
+        
+        .alert {
+            border-radius: 4px;
+            border: none;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+        }
+        
+        .alert-danger {
+            background: #fff5f5;
+            color: #c53030;
+            border-left: 3px solid #fc8181;
+        }
+        
+        .alert-success {
+            background: #f0fff4;
+            color: #2f855a;
+            border-left: 3px solid #68d391;
+        }
+        
+        .invalid-feedback {
+            font-size: 0.8rem;
+            color: #dc3545;
+            margin-top: 4px;
+        }
+        
+        @media (max-width: 576px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-logo">
+            <div class="icon-wrapper">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <h1>GASH BANK</h1>
+        </div>
+        <p class="register-subtitle">Rejoignez-nous pour une expérience bancaire exceptionnelle</p>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <h6 class="section-title">Informations personnelles</h6>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">{{ form.first_name.label }}</label>
+                    <input type="text" name="first_name" class="form-control {% if form.first_name.errors %}is-invalid{% endif %}" value="{{ form.first_name.value|default:'' }}" placeholder="Votre prénom">
+                    {% if form.first_name.errors %}
+                        <div class="invalid-feedback">{{ form.first_name.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">{{ form.last_name.label }}</label>
+                    <input type="text" name="last_name" class="form-control {% if form.last_name.errors %}is-invalid{% endif %}" value="{{ form.last_name.value|default:'' }}" placeholder="Votre nom">
+                    {% if form.last_name.errors %}
+                        <div class="invalid-feedback">{{ form.last_name.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label required-field">{{ form.email.label }}</label>
+                <input type="email" name="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}" value="{{ form.email.value|default:'' }}" placeholder="votre@email.com">
+                {% if form.email.errors %}
+                    <div class="invalid-feedback">{{ form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">{{ form.phone.label }}</label>
+                    <input type="text" name="phone" class="form-control {% if form.phone.errors %}is-invalid{% endif %}" value="{{ form.phone.value|default:'' }}" placeholder="+237 6XX XXX XXX">
+                    {% if form.phone.errors %}
+                        <div class="invalid-feedback">{{ form.phone.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">{{ form.date_of_birth.label }}</label>
+                    <input type="date" name="date_of_birth" class="form-control {% if form.date_of_birth.errors %}is-invalid{% endif %}" value="{{ form.date_of_birth.value|default:'' }}">
+                    {% if form.date_of_birth.errors %}
+                        <div class="invalid-feedback">{{ form.date_of_birth.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">{{ form.address.label }}</label>
+                <textarea name="address" class="form-control {% if form.address.errors %}is-invalid{% endif %}" rows="2" placeholder="Votre adresse complète">{{ form.address.value|default:'' }}</textarea>
+                {% if form.address.errors %}
+                    <div class="invalid-feedback">{{ form.address.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <h6 class="section-title mt-4">Vérification d'identité</h6>
+            <div class="mb-3">
+                <label class="form-label required-field">{{ form.occupation.label }}</label>
+                <input type="text" name="occupation" class="form-control {% if form.occupation.errors %}is-invalid{% endif %}" value="{{ form.occupation.value|default:'' }}" placeholder="Votre profession">
+                {% if form.occupation.errors %}
+                    <div class="invalid-feedback">{{ form.occupation.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">{{ form.id_proof_type.label }}</label>
+                    <select name="id_proof_type" class="form-select {% if form.id_proof_type.errors %}is-invalid{% endif %}" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="passport" {% if form.id_proof_type.value == 'passport' %}selected{% endif %}>Passeport</option>
+                        <option value="national_id" {% if form.id_proof_type.value == 'national_id' %}selected{% endif %}>Carte d'identité nationale</option>
+                        <option value="drivers_license" {% if form.id_proof_type.value == 'drivers_license' %}selected{% endif %}>Permis de conduire</option>
+                    </select>
+                    {% if form.id_proof_type.errors %}
+                        <div class="invalid-feedback">{{ form.id_proof_type.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">{{ form.id_proof_number.label }}</label>
+                    <input type="text" name="id_proof_number" class="form-control {% if form.id_proof_number.errors %}is-invalid{% endif %}" value="{{ form.id_proof_number.value|default:'' }}" placeholder="Numéro de pièce">
+                    {% if form.id_proof_number.errors %}
+                        <div class="invalid-feedback">{{ form.id_proof_number.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <h6 class="section-title mt-4">Sécurité du compte</h6>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">{{ form.password.label }}</label>
+                    <input type="password" name="password" class="form-control {% if form.password.errors %}is-invalid{% endif %}" placeholder="Créer un mot de passe">
+                    {% if form.password.errors %}
+                        <div class="invalid-feedback">{{ form.password.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">{{ form.confirm_password.label }}</label>
+                    <input type="password" name="confirm_password" class="form-control {% if form.confirm_password.errors %}is-invalid{% endif %}" placeholder="Confirmer le mot de passe">
+                    {% if form.confirm_password.errors %}
+                        <div class="invalid-feedback">{{ form.confirm_password.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <button type="submit" class="btn btn-register">
+                <i class="fas fa-user-plus me-2"></i>Créer mon compte
+            </button>
+            
+            <div class="login-link">
+                Déjà inscrit ? 
+                <a href="{% url 'login' %}">Se connecter</a>
+            </div>
+        </form>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
